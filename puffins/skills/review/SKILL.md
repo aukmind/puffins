@@ -62,7 +62,7 @@ If RAM is tight (`free -h`), warn before going above ~24 agents.
 
 ## Usage limit
 
-When workflow agents fail with a usage limit ("You've hit your ... limit · resets <time>"), don't ask: schedule the resume yourself with a one-shot `CronCreate` two minutes after that reset time. Its prompt re-runs each failed workflow with `Workflow({scriptPath, resumeFromRunId, args})`, passing the same `args` again (a resume without `args` fails), and then carries on with the step you were on. Agents that finished are replayed from cache. If the whole session stops on the limit, Claude Code's own wait-for-reset continues an interactive session; for a headless `-p` run, the plugin's `StopFailure` hook resumes it after the reset.
+When workflow agents fail with a usage limit ("You've hit your ... limit · resets <time>"), don't ask: schedule the resume yourself with a one-shot `CronCreate` two minutes after that reset time. Its prompt re-runs each failed workflow with `Workflow({scriptPath, resumeFromRunId, args})`, passing the same `args` again (a resume without `args` fails), and then carries on with the step you were on. Agents that finished are replayed from cache. If the whole session stops on the limit, Claude Code's own wait-for-reset continues an interactive session.
 
 ## fix
 

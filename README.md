@@ -20,7 +20,6 @@ Claude Code skills so Puffins come to your aid.
 
 ## Skills
 
-- `/puffin:autoresume <on|off|status>`: resume headless runs stopped by the usage limit right after the reset. Off by default.
 - `/puffin:mig [goal]`: Make It Great. Without a goal it uses the app as its users would and fixes what gets in their way. A team of agents (`puffins/agents/mig-*.md`) takes a goal to a merged branch `mig/<slug>`. [mig skill](puffins/skills/mig/SKILL.md).
 - - Plan: the project manager asks you what only you can answer (often nothing), a scout maps the code, the manager plans, the proper expert (a specialist in the app's field) attacks the plan for up to three rounds, and the lead developer rules on what is left and finishes the plan. It then just goes, stopping only for a choice that truly needs you.
 - - Build: junior (Sonnet), medior (Opus) and senior (Fable) developers build file-disjoint tasks in parallel worktrees. Nit reports every finding, unfiltered, and the same developer fixes them until none are open.
@@ -37,7 +36,7 @@ Claude Code skills so Puffins come to your aid.
 
 Fix statuses from `fix` show up in the viewer, and `needs-input` findings continue there with `listen`. Settled trade-offs go to `.puffins/decisions.yaml` (`scripts/decide.py`) and are passed to every later review.
 
-Usage limits: interactive sessions continue on their own after the reset (Claude Code's `autoContinueAtUsageLimit`, on by default). For headless `claude -p` runs, turn on `/puffin:autoresume on` (off by default): the plugin's `StopFailure` hook (`puffins/hooks/`) resumes the session with `claude --resume <session> -p` two minutes after the reset, in the same permission mode, unless it already continued. `/puffin:autoresume off` (or `PUFFIN_NO_RESUME=1`) turns it off. Log: `$CLAUDE_PLUGIN_DATA/resume.log`. When only review or fix agents hit the limit, the skill schedules their resume itself.
+Usage limits: interactive sessions continue on their own after the reset (Claude Code's `autoContinueAtUsageLimit`, on by default). When only review or fix agents hit the limit, the skill schedules their resume itself.
 
 More agents: Claude Code runs at most `min(16, CPUs-2)` agents per workflow. `review` gets past that by splitting the work across several workflows, but `fix` runs as one. To raise the limit, start Claude Code with the undocumented `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` (1 to 256):
 
