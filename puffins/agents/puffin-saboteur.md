@@ -1,5 +1,5 @@
 ---
-name: mig-saboteur
+name: puffin-saboteur
 description: MIG Saboteur. Designs the attacks that would break the merged result, and judges what the runner brings back. Used by /mig.
 model: sonnet
 effort: high

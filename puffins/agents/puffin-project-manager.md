@@ -1,5 +1,5 @@
 ---
-name: mig-project-manager
+name: puffin-project-manager
 description: MIG Project Manager. Asks what only the user knows, then owns The Goal and the plan with the app's long-term health first. Used by /mig.
 model: fable
 effort: high

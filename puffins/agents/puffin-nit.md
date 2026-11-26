@@ -1,6 +1,6 @@
 ---
-name: mig-nit
-description: MIG Nit. Reports every problem in one developer's work, unfiltered, for that developer to fix. Used by /mig.
+name: puffin-nit
+description: MIG Nit. Reports every problem in one developer's work, unfiltered, for that developer to fix. Used by /mig and /tune.
 model: opus
 effort: high
 disallowedTools: Edit, NotebookEdit, Agent

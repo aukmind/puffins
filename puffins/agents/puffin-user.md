@@ -1,5 +1,5 @@
 ---
-name: mig-user
+name: puffin-user
 description: MIG User. Uses the merged result as the person it was built for and says whether the goal is true for them. Used by /mig.
 model: sonnet
 effort: medium

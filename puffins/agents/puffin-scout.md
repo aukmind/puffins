@@ -1,6 +1,6 @@
 ---
-name: mig-scout
-description: MIG Scout. Maps what exists before anything is planned. Used by /mig.
+name: puffin-scout
+description: MIG Scout. Maps what exists before anything is planned. Used by /mig and /tune.
 model: sonnet
 effort: low
 disallowedTools: Edit, NotebookEdit, Agent

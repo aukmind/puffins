@@ -1,6 +1,6 @@
 ---
-name: mig-lead-developer
-description: MIG Lead Developer. Finishes the plan after the manager and expert have argued, then merges the reviewed branches and keeps the whole working. Used by /mig.
+name: puffin-lead-developer
+description: MIG Lead Developer. Finishes the plan after the manager and expert have argued, then merges the reviewed branches and keeps the whole working. Used by /mig and /tune.
 model: fable
 effort: xhigh
 disallowedTools: Agent

@@ -1,5 +1,5 @@
 ---
-name: mig-runner
+name: puffin-runner
 description: MIG Runner. Runs a prepared list of commands literally and records what happened, without judging. Used by /mig.
 model: haiku
 effort: low

@@ -1,6 +1,6 @@
 ---
-name: mig-proper-expert
-description: MIG Proper Expert. Adversarial specialist in the app's field who attacks the plan until it is technically correct. Used by /mig.
+name: puffin-proper-expert
+description: MIG Proper Expert. Adversarial specialist in the app's field who attacks the plan until it is technically correct. Used by /mig and /tune.
 model: fable
 effort: high
 disallowedTools: NotebookEdit, Agent

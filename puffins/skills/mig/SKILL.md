@@ -1,7 +1,7 @@
 ---
 name: mig
 argument-hint: "[goal]"
-description: Make It Great. Runs the MIG agent team on a goal - project manager, adversarial domain expert, tiered developers, an unfiltered nit reviewer, a lead developer who merges, then simplifier, saboteur and real-user checks. Use when the user types /mig or /puffin:mig, says "make it great" or asks for the MIG team. It spends many agents; never start it unasked.
+description: Make It Great. Runs the MIG agent team on a goal, from plan to a merged, proven branch. Use on /mig or /puffin:mig, "make it great", or a request for the MIG team. Spends many agents; never start it unasked.
 ---
 
 # MIG: Make It Great
@@ -13,7 +13,7 @@ is for, find where it confuses, slows or fails them, and fix the problems that m
 most." Then step 2 also runs `user` on the current app, into `scout-user.md`, so the
 plan starts from what was seen, not guessed.
 
-Agent types are `mig-<name>` (`puffin:mig-<name>` from the plugin). If none are
+Agent types are `puffin-<name>` (`puffin:puffin-<name>` from the plugin). If none are
 listed, tell the user to restart, and stop. Follow-ups go to the same agent by
 SendMessage: it already understands the task.
 
@@ -55,9 +55,10 @@ Say which you picked; smaller is better.
    saboteur writes its report. Send all reports to the lead to fix or route to the
    owning dev; its changes pass nit once. Then PM writes in `report.md` whether the
    Goal is met. Not met means another wave, not a note.
-8. **Report**: Goal met or not, branch, proof, every `For the user:` item with the
-   pick that was built and what changing it would take, and one line on what this
-   run wasted.
+8. **Report.** First an executive summary, in `report.md` and said to the user: at
+   most five lines for someone who saw none of the run (asked, true now, Goal met
+   or not, what they must decide). Then: branch, proof, every `For the user:` item
+   with the pick built and what changing it takes, one line on what this run wasted.
 
 ## Rules
 

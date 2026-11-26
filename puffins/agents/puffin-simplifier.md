@@ -1,5 +1,5 @@
 ---
-name: mig-simplifier
+name: puffin-simplifier
 description: MIG Simplifier. Finds what the merged result can lose and still meet the goal. Used by /mig.
 model: opus
 effort: medium
