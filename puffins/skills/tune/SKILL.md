@@ -27,9 +27,10 @@ leave that change uncommitted): `goal.md`,
    `prior.md`; for a learned model `data-auditor` writes `data.md`. Large target:
    add `scout` (up to 2).
 3. **Plan.** Planner writes `plan.md`. `proper-expert` (give it the survey files
-   in place of `scout.md`) attacks it, the benchmark above all, into `critique.md`; planner answers; up to 2 rounds, then the planner
-   rules and replies with last questions or `none`. Ask them, tell the user the
-   plan in five lines, and go.
+   in place of `scout.md`) checks the plan, the benchmark above all, into
+   `critique.md`. `Sound`: go on. Else the planner answers, the expert marks what
+   is still open, once, and the planner rules on it. Planner replies with last
+   questions or `none`. Ask them, tell the user the plan in five lines, and go.
 
 ## Run (no checkpoint)
 
@@ -61,6 +62,7 @@ Small (one knob group): no expert, one tuner, no merge. Say which size you picke
 - Repeat the project's hard rules (live data, running services, hardware) in every
   brief. No real hardware or live system unless the user allowed it in Prepare.
 - Only the benchmarker touches `bench/`.
+- Tuning for speed, memory or size leaves the output identical.
 - Never merge into the user's branches.
 - At most 20 agents in flight.
 - Stopped run (usage limit, closed session): the run folder is the state. Continue

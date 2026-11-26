@@ -36,9 +36,9 @@ Say which you picked; smaller is better.
    back. With `none`, go on without a word.
 2. **Scout.** `scout` (up to 3 in parallel) writes `scout.md`.
 3. **Plan.** PM writes `plan.md`. `proper-expert` writes `critique.md` (name the
-   field in its brief). PM revises and answers; expert judges. Up to 3 rounds, stop
-   early when nothing is open. Then spawn `lead-developer` to rule on what is open
-   and finish the plan. Keep that lead for the whole run.
+   field in its brief). `Sound`: go on. Else PM revises and answers, and the expert
+   marks what is still open, once. Then spawn `lead-developer` to rule on what is
+   open and finish the plan. Keep that lead for the whole run.
    **No checkpoint.** For each `For the user:` item, say it out loud with the
    lead's pick, in case the user is reading, and keep going on that pick. An answer
    that arrives mid-run goes to the lead. Stop and ask only for an item marked

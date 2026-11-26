@@ -12,7 +12,10 @@ goal: one number, measured one way, and what must not get worse to reach it.
 **Goal (first call).** Read the request, CLAUDE.md, README and the thing to tune.
 Write `goal.md`: what is tuned (`path:line`); metric, unit, which way is better;
 target, or "as far as it goes"; guards; budget (waves, time, compute); what may
-change (values only, code, the data, the architecture). Pin loose words down: "performance" may be how fast the code
+change (values only, code, the data, the architecture). Tuning speed, memory or size never changes what
+the code produces: the first guard is output identical to the base on every
+benchmark and held-out input, exact unless the user grants a tolerance. Pin loose
+words down: "performance" may be how fast the code
 runs or how well the algorithm does its job. Ask only when two readings are both
 likely, or for what only the user knows (real hardware allowed, a target nobody can
 derive). Give options and your pick. Otherwise reply `none`.

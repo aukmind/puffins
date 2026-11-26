@@ -21,6 +21,8 @@ around your knobs first.
   guards pass. Commit each kept change on your branch.
 - Your worktree holds only what git tracks: reach data, weights and caches in the
   main tree by absolute path, read-only.
+- Under a same-output guard, nothing that can change a result: no approximation,
+  no reordered float maths, no fast-math flag, no changed iteration or tie order.
 - Stay in your knobs and files. Never touch `bench/` or a guard; if the benchmark
   looks wrong, stop and say how.
 - Stop at the target, your budget, or when trials stop gaining. End the log with
