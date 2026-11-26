@@ -19,12 +19,12 @@ SendMessage: it already understands the task.
 
 Run folder `.puffins/mig/<slug>/` (add `.puffins/` to `.gitignore` if git does not ignore it, and
 leave that change uncommitted): `goal.md`,
-`scout.md`, `plan.md`, `critique.md`, `nits/<task>-r<n>.md`, `final/`, `report.md`.
+`scout.md`, `plan.md`, `critique.md`, `nits/<task>-r<n>.md`, `final/`, `cleanup.md`, `report.md`.
 
 ## Size
 
 Say which you picked; smaller is better.
-- **Small** (one task): steps 1, 4, 5 with one dev, then 8.
+- **Small** (one task): steps 1, 4, 5 with one dev, then 8 and 9.
 - **Medium**: all steps; in 7 only the checks with something to check.
 - **Large**: everything.
 
@@ -56,7 +56,9 @@ Say which you picked; smaller is better.
    saboteur writes its report. Send all reports to the lead to fix or route to the
    owning dev; its changes pass nit once. Then PM writes in `report.md` whether the
    Goal is met. Not met means another wave, not a note.
-8. **Report.** First an executive summary, in `report.md` and said to the user: at
+8. **Clean.** `janitor`, with the run folder, `mig/<slug>` and every branch and
+   worktree the agents reported. Also when the run stops early.
+9. **Report.** First an executive summary, in `report.md` and said to the user: at
    most five lines for someone who saw none of the run (asked, true now, Goal met
    or not, what they must decide). Then: branch, proof, every `For the user:` item
    with the pick built and what changing it takes, one line on what this run wasted.

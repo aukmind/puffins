@@ -17,7 +17,7 @@ SendMessage. Name the field in every brief (control engineering, query planning.
 Run folder `.puffins/tune/<slug>/` (add `.puffins/` to `.gitignore` if git does not ignore it, and
 leave that change uncommitted): `goal.md`,
 `map.md`, `prior.md`, `data.md`, `plan.md`, `critique.md`, `bench/`, `bench.md`,
-`trials/<group>.md`, `errors-<wave>.md`, `referee.md`, `report.md`.
+`trials/<group>.md`, `errors-<wave>.md`, `referee.md`, `cleanup.md`, `report.md`.
 
 ## Prepare (questions only here)
 
@@ -49,7 +49,9 @@ leave that change uncommitted): `goal.md`,
      the noise, or budget spent.
 6. **Check.** `referee` writes `referee.md` on `tune/<slug>`. Gain not confirmed:
    back to 5.
-7. **Report.** Planner writes `report.md`. Say its executive summary: at most five
+7. **Clean.** `janitor`, with the run folder, `tune/<slug>` and every branch and
+   worktree the tuners reported. Also when the run stops early.
+8. **Report.** Planner writes `report.md`. Say its executive summary: at most five
    lines for someone who saw none of the run.
 
 Small (one knob group): no expert, one tuner, no merge. Say which size you picked.
