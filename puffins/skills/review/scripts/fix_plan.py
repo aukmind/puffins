@@ -8,7 +8,7 @@ Usage: fix_plan.py list OUT_DIR [--project NAME ...] [--severity S]
        fix_plan.py count OUT_DIR [--project NAME ...] [--severity S]
          prints the number of open findings
        fix_plan.py check OUT_DIR [--project NAME ...] [--severity S]
-         validates plan.yaml, prints its groups as JSON for fix-workflow.js
+         validates plan.yaml, prints its groups as JSON for prompts.py
 Open: no fix status yet, or last status `failed`, and at least --severity (default low). Run inside the repo.
 """
 import argparse

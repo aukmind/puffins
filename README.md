@@ -42,9 +42,7 @@ Fix statuses from `fix` show up in the viewer, and `needs-input` findings contin
 
 Usage limits: interactive sessions continue on their own after the reset (Claude Code's `autoContinueAtUsageLimit`, on by default). When only review or fix agents hit the limit, the skill schedules their resume itself.
 
-More agents: Claude Code runs at most `min(16, CPUs-2)` agents per workflow. `review` gets past that by splitting the work across several workflows, but `fix` runs as one. To raise the limit, start Claude Code with the undocumented `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` (1 to 256):
-
-    CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS=32 claude
+No workflows: `review` and `fix` start plain background agents, because workflows cannot be resumed after a pause. `--agents N` sets how many run at once.
 
 Each agent is a full Claude Code process, so check your RAM first (`free -h`).
 
