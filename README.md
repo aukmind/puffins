@@ -14,11 +14,18 @@ Claude Code skills so Puffins come to your aid.
 /puffin:review listen      # pick fixes one by one in the viewer
 /puffin:review fix         # or fix everything at once
 /puffin:review loopfix high --severity medium --loops 3   # fix, re-review the changes, repeat until clean
+
+/puffin:mig [goal]         # a whole team makes it great; no goal: find and fix usability problems
 ```
 
 ## Skills
 
 - `/puffin:autoresume <on|off|status>`: resume headless runs stopped by the usage limit right after the reset. Off by default.
+- `/puffin:mig [goal]`: Make It Great. Without a goal it uses the app as its users would and fixes what gets in their way. A team of agents (`puffins/agents/mig-*.md`) takes a goal to a merged branch `mig/<slug>`. [mig skill](puffins/skills/mig/SKILL.md).
+- - Plan: the project manager asks you what only you can answer (often nothing), a scout maps the code, the manager plans, the proper expert (a specialist in the app's field) attacks the plan for up to three rounds, and the lead developer rules on what is left and finishes the plan. It then just goes, stopping only for a choice that truly needs you.
+- - Build: junior (Sonnet), medior (Opus) and senior (Fable) developers build file-disjoint tasks in parallel worktrees. Nit reports every finding, unfiltered, and the same developer fixes them until none are open.
+- - Merge: the same lead developer merges the branches and runs the full suite once.
+- - Prove: a simplifier lists what can go, a saboteur designs attacks that a Haiku runner executes, and a user agent uses the result for real. Findings are fixed before the project manager says whether the goal is met.
 - `/puffin:review <list|review|fix|loopfix|listen|stop> [low|medium|high|xhigh|max] [--severity critical|high|medium|low|nit] [--loops N] [--agents N] [--project NAME] [--no-commit] [extra context]`
 - - `/puffin:review`: VERY fast full repo review with fixes from a web viewer. [review skill](puffins/skills/review/SKILL.md).
 - - `list`: List projects and subprojects of your repo. Only tracked code files (`git ls-files`, no images, binaries, logs, data or lockfiles); ask in the extra context to widen it
@@ -43,6 +50,8 @@ Each agent is a full Claude Code process, so check your RAM first (`free -h`).
 ## Local hacking
 
     ln -s "$PWD/puffins/skills/review" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/review"
+
+For `mig`, link `puffins/skills/mig` and each `puffins/agents/mig-*.md` (into `agents/`) the same way.
 
 ## License
 
