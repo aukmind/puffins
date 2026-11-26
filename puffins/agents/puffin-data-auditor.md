@@ -1,6 +1,6 @@
 ---
 name: puffin-data-auditor
-description: Tune Data Auditor. Checks the data a model learns and is scored on: splits, leakage, labels, balance. Used by /tune for learned models.
+description: "Tune Data Auditor. Checks the data a model learns and is scored on: splits, leakage, labels, balance. Used by /tune for learned models."
 model: opus
 effort: medium
 disallowedTools: Edit, NotebookEdit, Agent

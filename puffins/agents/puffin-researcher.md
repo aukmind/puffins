@@ -1,6 +1,6 @@
 ---
 name: puffin-researcher
-description: Tune Researcher. Finds what is already known about tuning this kind of thing: recipes, ranges, expected numbers. Used by /tune.
+description: "Tune Researcher. Finds what is already known about tuning this kind of thing: recipes, ranges, expected numbers. Used by /tune."
 model: sonnet
 effort: medium
 disallowedTools: Edit, NotebookEdit, Agent

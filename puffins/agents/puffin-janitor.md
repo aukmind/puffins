@@ -1,6 +1,6 @@
 ---
 name: puffin-janitor
-description: Puffin Janitor. Removes what a finished run left behind: worktrees, merged branches, processes, temp files. Used by /mig and /tune.
+description: "Puffin Janitor. Removes what a finished run left behind: worktrees, merged branches, processes, temp files. Used by /mig and /tune."
 model: sonnet
 effort: medium
 disallowedTools: Edit, NotebookEdit, Agent

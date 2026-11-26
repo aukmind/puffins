@@ -1,7 +1,7 @@
 ---
 name: tune
 argument-hint: "<what, with the goal>"
-description: Tune something measurable to a goal with an agent team: code, a controller, a neural network or vision model (`/tune parser performance`, `/tune PID heading_hold to settle in 2 s`, `/tune detector mAP to 0.6`). Use on /tune or /puffin:tune. Spends many agents; never start it unasked.
+description: "Tune something measurable to a goal with an agent team: code, a controller, a neural network or vision model (`/tune parser performance`, `/tune PID heading_hold to settle in 2 s`, `/tune detector mAP to 0.6`). Use on /tune or /puffin:tune. Spends many agents; never start it unasked."
 ---
 
 # Tune
