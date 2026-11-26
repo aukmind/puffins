@@ -17,7 +17,8 @@ Agent types are `puffin-<name>` (`puffin:puffin-<name>` from the plugin). If non
 listed, tell the user to restart, and stop. Follow-ups go to the same agent by
 SendMessage: it already understands the task.
 
-Run folder `.mig/<slug>/` (add `.mig/` to `.git/info/exclude`): `goal.md`,
+Run folder `.puffins/mig/<slug>/` (add `.puffins/` to `.gitignore` if git does not ignore it, and
+leave that change uncommitted): `goal.md`,
 `scout.md`, `plan.md`, `critique.md`, `nits/<task>-r<n>.md`, `final/`, `report.md`.
 
 ## Size
@@ -65,4 +66,8 @@ Say which you picked; smaller is better.
 - Repeat the project's hard rules (live data, running services, hardware) in the
   brief of any agent that could break them.
 - Tests: devs run their task's tests, the lead the full suite once. Trust reports.
+- At most 20 agents in flight.
 - Nothing is deferred. Only a secret or hardware no agent has is a reason to stop.
+- Stopped run (usage limit, closed session): the run folder is the state. Continue
+  from the first step whose file is missing; on a usage limit, schedule that with a
+  one-shot `CronCreate` two minutes after the reset instead of asking.

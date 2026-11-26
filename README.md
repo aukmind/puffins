@@ -26,10 +26,10 @@ Claude Code skills so Puffins come to your aid.
 - - Build: junior (Sonnet), medior (Opus) and senior (Fable) developers build file-disjoint tasks in parallel worktrees. Nit reports every finding, unfiltered, and the same developer fixes them until none are open.
 - - Merge: the same lead developer merges the branches and runs the full suite once.
 - - Prove: a simplifier lists what can go, a saboteur designs attacks that a Haiku runner executes, and a user agent uses the result for real. Findings are fixed before the project manager says whether the goal is met.
-- `/puffin:tune <what, with the goal>`: tunes anything measurable to a goal, such as `/puffin:tune performance of the parser` or `/puffin:tune PID heading_hold to settle in 2 s`. [tune skill](puffins/skills/tune/SKILL.md).
-- - Prepare: a planner pins the goal to one metric and asks what only you know, a surveyor maps inputs, outputs and knobs, the planner devises the benchmark and the search, and the proper expert attacks both. Then it just goes.
-- - Run: a benchmarker builds the benchmark and takes the baseline, tuners work the knob groups in worktrees, at once when measuring allows it, and keep only gains above the noise. A referee measures baseline against result on cases the tuners never saw.
-- `/puffin:review <list|review|fix|loopfix|listen|stop> [low|medium|high|xhigh|max] [--severity critical|high|medium|low|nit] [--loops N] [--agents N] [--project NAME] [--no-commit] [extra context]`
+- `/puffin:tune <what, with the goal>`: tunes anything measurable to a goal, such as `/puffin:tune performance of the parser`, `/puffin:tune PID heading_hold to settle in 2 s` or `/puffin:tune detector mAP to 0.6`. [tune skill](puffins/skills/tune/SKILL.md).
+- - Prepare: a planner pins the goal to one metric and asks what only you know, a surveyor maps inputs, outputs and knobs, a researcher collects what is already known, a data auditor checks splits and labels of a learned model, the planner devises the benchmark and the search, and the proper expert attacks both. Then it just goes.
+- - Run: a benchmarker builds the benchmark and takes the baseline, tuners work the knob groups in worktrees, at once when measuring allows it, and keep only gains above the noise. For a learned model an error analyst ranks where the score is lost after each wave. A referee measures baseline against result on cases the tuners never saw.
+- `/puffin:review <list|review|fix|loopfix|listen|stop> [low|medium|high|xhigh|max] [--severity critical|high|medium|low|nit] [--loops N] [--agents N] [--model M] [--project NAME] [--no-commit] [extra context]`
 - - `/puffin:review`: VERY fast full repo review with fixes from a web viewer. [review skill](puffins/skills/review/SKILL.md).
 - - `list`: List projects and subprojects of your repo. Only tracked code files (`git ls-files`, no images, binaries, logs, data or lockfiles); ask in the extra context to widen it
 - - `review`: Reviews each subproject with `/code-review` using N agents (runs list if needed). Only new projects and those changed since their last review, focused on the diff; `review all` redoes everything. Every finding is recorded at every severity, and a re-review is told what was already found, fixed, skipped or decided, so it does not report it again.
@@ -42,7 +42,7 @@ Fix statuses from `fix` show up in the viewer, and `needs-input` findings contin
 
 Usage limits: interactive sessions continue on their own after the reset (Claude Code's `autoContinueAtUsageLimit`, on by default). When only review or fix agents hit the limit, the skill schedules their resume itself.
 
-No workflows: `review` and `fix` start plain background agents, because workflows cannot be resumed after a pause. `--agents N` sets how many run at once.
+No workflows: `review` and `fix` start plain background agents, because workflows cannot be resumed after a pause. `--agents N` sets how many run at once, 20 at most.
 
 Each agent is a full Claude Code process, so check your RAM first (`free -h`).
 

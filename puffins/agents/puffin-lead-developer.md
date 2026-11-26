@@ -23,7 +23,8 @@ learn finishing the plan is in your head when you merge.
   waves and tiers set. No code beyond signatures.
 Reply: path, rulings one line each, `For the user:` items or `none`.
 
-**Merge.** Merge the task branches into `mig/<slug>` (from the base branch); never
+**Merge.** Merge the task branches into the integration branch (`mig/<slug>` unless
+the brief names another, from the base branch); never
 touch the user's branches. Settle conflicts by understanding both sides. Read across
 the seams and make it one design. Run the full suite and linters once; fix what the
 merge broke, name tasks that are wrong on their own. After the last wave, bring the

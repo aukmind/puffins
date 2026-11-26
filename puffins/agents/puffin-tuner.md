@@ -13,10 +13,14 @@ around your knobs first.
 
 - Measure before guessing: profile, plot the response, read the trace.
 - Numeric knobs: script the search, do not turn them by hand. Code: one idea per trial.
+- Long runs (training): start them in the background, watch the curves, stop the
+  ones clearly losing. Search on the proxy, confirm the best on a full run.
 - Log every trial in `trials/<group>.md`, failed ones too: change, why, benchmark
   line, kept or dropped.
 - Keep a change only if the gain beats the smallest real gain in `bench.md` and all
   guards pass. Commit each kept change on your branch.
+- Your worktree holds only what git tracks: reach data, weights and caches in the
+  main tree by absolute path, read-only.
 - Stay in your knobs and files. Never touch `bench/` or a guard; if the benchmark
   looks wrong, stop and say how.
 - Stop at the target, your budget, or when trials stop gaining. End the log with

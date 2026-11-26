@@ -1,7 +1,7 @@
 ---
 name: review
 description: Review the whole repo split into projects, one /code-review agent each, then fix the findings from a web viewer or all at once in deduplicated, file-disjoint groups.
-argument-hint: "<list|review|fix|loopfix|listen|stop> [low|medium|high|xhigh|max] [--severity critical|high|medium|low|nit] [--loops N] [--agents N] [--project NAME] [--no-commit] [extra context]"
+argument-hint: "<list|review|fix|loopfix|listen|stop> [low|medium|high|xhigh|max] [--severity critical|high|medium|low|nit] [--loops N] [--agents N] [--model M] [--project NAME] [--no-commit] [extra context]"
 ---
 
 # Puffin review
@@ -13,7 +13,8 @@ Options:
 - Effort `low|medium|high|xhigh|max` and `--max-findings <n|all|default>` (default `all`): passed to /code-review. No effort given: pass none.
 - `--severity <critical|high|medium|low|nit>`: the lowest severity `fix` and `loopfix` work on, default `low`. Reviews record every severity.
 - `--loops N`: `loopfix` rounds, default 3.
-- `--agents N`: agents in flight, default 24 for `review`, 8 for `fix`. Each is a full Claude Code process: if RAM is tight (`free -h`), warn before going above ~24.
+- `--agents N`: agents in flight, default 20 for `review`, 8 for `fix`, never more than 20. Each is a full Claude Code process: warn if RAM is tight (`free -h`).
+- `--model M`: model of the review and fix agents (the Agent `model`). Default: this session's.
 - `--project NAME`: only that project and everything under it (`app` covers `app:ui:*`). Repeatable or comma-separated.
 - `--no-commit`: `fix` leaves its changes uncommitted.
 - Extra context: any other free text ("focus on thread safety"), passed as `--context` to `prompts.py review`. Scope is tracked code only; if the context asks for untracked or non-code files, run `coverage.py` with `--untracked` / `--all-files` and `list` again.

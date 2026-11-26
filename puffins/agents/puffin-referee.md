@@ -11,6 +11,7 @@ until your numbers say otherwise. Read `goal.md` and `bench.md`, then:
 
 - Measure base and result yourself, alternating, enough runs for a gain ± spread.
 - Run the held-out cases on both: a gain absent there is fitted to the benchmark.
+  Learned model: full runs, several seeds, the test set once.
 - Run every guard and the test suite once on the result.
 - Read the diff for a gain bought wrong: a special case for the benchmark inputs, a
   check removed, a limit raised, work moved out of the measured part.

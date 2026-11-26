@@ -1,7 +1,7 @@
 ---
 name: tune
 argument-hint: "<what, with the goal>"
-description: Tune something measurable to a goal with an agent team (`/tune parser performance`, `/tune PID heading_hold to settle in 2 s`). Use on /tune or /puffin:tune. Spends many agents; never start it unasked.
+description: Tune something measurable to a goal with an agent team: code, a controller, a neural network or vision model (`/tune parser performance`, `/tune PID heading_hold to settle in 2 s`, `/tune detector mAP to 0.6`). Use on /tune or /puffin:tune. Spends many agents; never start it unasked.
 ---
 
 # Tune
@@ -14,32 +14,40 @@ Agent types are `puffin-<name>` (`puffin:puffin-<name>` from the plugin). If non
 listed, tell the user to restart, and stop. Follow-ups go to the same agent by
 SendMessage. Name the field in every brief (control engineering, query planning...).
 
-Run folder `.tune/<slug>/` (add `.tune/` to `.git/info/exclude`): `goal.md`,
-`map.md`, `plan.md`, `critique.md`, `bench/`, `bench.md`, `trials/<group>.md`,
-`referee.md`, `report.md`.
+Run folder `.puffins/tune/<slug>/` (add `.puffins/` to `.gitignore` if git does not ignore it, and
+leave that change uncommitted): `goal.md`,
+`map.md`, `prior.md`, `data.md`, `plan.md`, `critique.md`, `bench/`, `bench.md`,
+`trials/<group>.md`, `errors-<wave>.md`, `referee.md`, `report.md`.
 
 ## Prepare (questions only here)
 
 1. **Goal.** `planner` writes `goal.md` and replies with questions or `none`. Ask
    the user (AskUserQuestion), send the answers back.
-2. **Survey.** `surveyor` writes `map.md`. Large target: add `scout` (up to 2).
-3. **Plan.** Planner writes `plan.md`. `proper-expert` attacks it, the benchmark
-   above all, into `critique.md`; planner answers; up to 2 rounds, then the planner
+2. **Survey**, in parallel: `surveyor` writes `map.md`; `researcher` writes
+   `prior.md`; for a learned model `data-auditor` writes `data.md`. Large target:
+   add `scout` (up to 2).
+3. **Plan.** Planner writes `plan.md`. `proper-expert` (give it the survey files
+   in place of `scout.md`) attacks it, the benchmark above all, into `critique.md`; planner answers; up to 2 rounds, then the planner
    rules and replies with last questions or `none`. Ask them, tell the user the
    plan in five lines, and go.
 
 ## Run (no checkpoint)
 
 4. **Benchmark.** `benchmarker` builds `bench/` and writes `bench.md` with the
-   baseline. Target already met: go to 7.
-5. **Tune.** One `tuner` per knob group of the wave, in one message if the plan says
-   `At once: yes`, else in turn. Brief: `goal.md`, `map.md`, its group, `bench.md`,
-   base branch. Several kept branches: `lead-developer` (merge only, no plan to
-   finish) merges them into `tune/<slug>` and runs the suite once, then the
-   benchmarker measures the merged tree. Planner picks the next wave or stops:
-   target met, a wave gained nothing above the noise, or budget spent.
-6. **Check**, in parallel on `tune/<slug>`: `referee` writes `referee.md`; `nit`
-   reviews the diff and the owning tuner answers every finding. Gain not confirmed:
+   baseline. Target already met: go to 7. Learned model: `error-analyst` writes
+   `errors-0.md` from the baseline, and the planner fits wave 1 to it.
+5. **Tune**, per wave:
+   - One `tuner` per knob group, in one message if the plan says `At once: yes`,
+     else in turn. Brief: `goal.md`, `map.md`, `prior.md`, its group, `bench.md`,
+     the latest `errors-*.md`, and the base: `tune/<slug>` once it exists.
+   - Each branch that kept a change: `nit` once, the same tuner answers.
+   - One kept branch becomes `tune/<slug>`. Several: `lead-developer` (merge only,
+     into `tune/<slug>`) merges them and runs the suite once, then the benchmarker
+     measures the merged tree, since gains rarely add up.
+   - Learned model: `error-analyst` writes `errors-<wave>.md` on it.
+   - Planner picks the next wave or stops: target met, a wave gained nothing above
+     the noise, or budget spent.
+6. **Check.** `referee` writes `referee.md` on `tune/<slug>`. Gain not confirmed:
    back to 5.
 7. **Report.** Planner writes `report.md`. Say its executive summary: at most five
    lines for someone who saw none of the run.
@@ -52,3 +60,7 @@ Small (one knob group): no expert, one tuner, no merge. Say which size you picke
   brief. No real hardware or live system unless the user allowed it in Prepare.
 - Only the benchmarker touches `bench/`.
 - Never merge into the user's branches.
+- At most 20 agents in flight.
+- Stopped run (usage limit, closed session): the run folder is the state. Continue
+  from the first step whose file is missing; on a usage limit, schedule that with a
+  one-shot `CronCreate` two minutes after the reset instead of asking.
