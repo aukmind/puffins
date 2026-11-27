@@ -1,0 +1,95 @@
+<svg viewBox="0 0 490 794" role="img" aria-label="MIG flow: questions, scout, plan, build, nit, merge, prove, clean, report. Nit loops back to build until no nits are open. Prove loops back to build while the Goal is not met." xmlns="http://www.w3.org/2000/svg" width="490" height="794"><style>
+.bg{fill:#fff}
+.box{fill:#fff;stroke:#131c22;stroke-width:1.2}
+.box.ask{stroke:#d9541e;stroke-width:2}
+.shadow{fill:#dbe3e6;stroke:#131c22;stroke-width:1}
+.num{fill:#131c22} .numt{fill:#fff;font:600 11px Inter,Helvetica,Arial,sans-serif}
+.dot{fill:#5b6a73}
+.t{fill:#131c22;font:600 14px Inter,Helvetica,Arial,sans-serif}
+.s{fill:#5b6a73;font:400 11.5px Inter,Helvetica,Arial,sans-serif}
+.f{fill:#5b6a73;font:400 10px ui-monospace,Menlo,Consolas,monospace}
+.flow{stroke:#131c22;stroke-width:1.2} .mk{fill:#131c22}
+.loop{fill:none;stroke:#0f7a8a;stroke-width:1.6} .mkl{fill:#0f7a8a}
+.skip{stroke-dasharray:5 4}
+.lt{fill:#0f7a8a;font:500 11px Inter,Helvetica,Arial,sans-serif}
+.askt{fill:#d9541e;font:600 11px Inter,Helvetica,Arial,sans-serif}
+.div{stroke:#5b6a73;stroke-width:1;stroke-dasharray:2 4}
+.ph{fill:#5b6a73;font:500 9.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
+
+.h{fill:#131c22;font:600 19px ui-monospace,Menlo,Consolas,monospace}
+.hs{fill:#5b6a73;font:400 12.5px Inter,Helvetica,Arial,sans-serif}
+</style><rect class="bg" width="490" height="794"/><text class="h" x="60" y="34">/puffin:mig [goal]</text><text class="hs" x="60" y="56">Make It Great: build a goal, then prove it.</text><g transform="translate(0,62)"><defs>
+<marker id="ma" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="mk" d="M0,0 L8,4 L0,8 z"/></marker>
+<marker id="ml" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path class="mkl" d="M0,0 L8,4 L0,8 z"/></marker>
+</defs>
+<rect class="box ask" x="60" y="20" width="270" height="56" rx="6"/>
+<circle class="num" cx="79" cy="39" r="9.5"/>
+<text class="numt" x="79" y="43" text-anchor="middle">1</text>
+<text class="t" x="96" y="44">Questions</text>
+<text class="f" x="318" y="43" text-anchor="end">goal.md</text>
+<text class="s" x="96" y="63">project-manager reads goal and project</text>
+<text class="askt" x="344" y="52.0">asks you</text>
+<line class="flow" x1="195.0" y1="76" x2="195.0" y2="98" marker-end="url(#ma)"/>
+<rect class="shadow" x="65" y="105" width="270" height="56" rx="6"/>
+<rect class="box" x="60" y="100" width="270" height="56" rx="6"/>
+<circle class="num" cx="79" cy="119" r="9.5"/>
+<text class="numt" x="79" y="123" text-anchor="middle">2</text>
+<text class="t" x="96" y="124">Scout</text>
+<text class="f" x="318" y="123" text-anchor="end">scout.md</text>
+<text class="s" x="96" y="143">up to 3 scouts map what exists</text>
+<line class="flow" x1="195.0" y1="161" x2="195.0" y2="178" marker-end="url(#ma)"/>
+<rect class="box" x="60" y="180" width="270" height="56" rx="6"/>
+<circle class="num" cx="79" cy="199" r="9.5"/>
+<text class="numt" x="79" y="203" text-anchor="middle">3</text>
+<text class="t" x="96" y="204">Plan</text>
+<text class="f" x="318" y="203" text-anchor="end">plan.md</text>
+<text class="s" x="96" y="223">PM writes, expert attacks, lead rules</text>
+<line class="flow" x1="195.0" y1="236" x2="195.0" y2="258" marker-end="url(#ma)"/>
+<rect class="shadow" x="65" y="265" width="270" height="56" rx="6"/>
+<rect class="box" x="60" y="260" width="270" height="56" rx="6"/>
+<circle class="num" cx="79" cy="279" r="9.5"/>
+<text class="numt" x="79" y="283" text-anchor="middle">4</text>
+<text class="t" x="96" y="284">Build</text>
+<text class="f" x="318" y="283" text-anchor="end">task branches</text>
+<text class="s" x="96" y="303">dev junior / medior / senior, in waves</text>
+<line class="flow" x1="195.0" y1="321" x2="195.0" y2="338" marker-end="url(#ma)"/>
+<rect class="box" x="60" y="340" width="270" height="56" rx="6"/>
+<circle class="num" cx="79" cy="359" r="9.5"/>
+<text class="numt" x="79" y="363" text-anchor="middle">5</text>
+<text class="t" x="96" y="364">Nit</text>
+<text class="f" x="318" y="363" text-anchor="end">nits/</text>
+<text class="s" x="96" y="383">nit reports all, the same dev fixes</text>
+<line class="flow" x1="195.0" y1="396" x2="195.0" y2="418" marker-end="url(#ma)"/>
+<rect class="box" x="60" y="420" width="270" height="56" rx="6"/>
+<circle class="num" cx="79" cy="439" r="9.5"/>
+<text class="numt" x="79" y="443" text-anchor="middle">6</text>
+<text class="t" x="96" y="444">Merge</text>
+<text class="f" x="318" y="443" text-anchor="end">mig/&lt;slug&gt;</text>
+<text class="s" x="96" y="463">lead-developer, full suite once</text>
+<line class="flow" x1="195.0" y1="476" x2="195.0" y2="498" marker-end="url(#ma)"/>
+<rect class="shadow" x="65" y="505" width="270" height="56" rx="6"/>
+<rect class="box" x="60" y="500" width="270" height="56" rx="6"/>
+<circle class="num" cx="79" cy="519" r="9.5"/>
+<text class="numt" x="79" y="523" text-anchor="middle">7</text>
+<text class="t" x="96" y="524">Prove</text>
+<text class="f" x="318" y="523" text-anchor="end">final/</text>
+<text class="s" x="96" y="543">simplifier, user, saboteur + runner</text>
+<line class="flow" x1="195.0" y1="561" x2="195.0" y2="578" marker-end="url(#ma)"/>
+<rect class="box" x="60" y="580" width="270" height="56" rx="6"/>
+<circle class="num" cx="79" cy="599" r="9.5"/>
+<text class="numt" x="79" y="603" text-anchor="middle">8</text>
+<text class="t" x="96" y="604">Clean</text>
+<text class="f" x="318" y="603" text-anchor="end">cleanup.md</text>
+<text class="s" x="96" y="623">janitor removes worktrees, branches</text>
+<line class="flow" x1="195.0" y1="636" x2="195.0" y2="658" marker-end="url(#ma)"/>
+<rect class="box" x="60" y="660" width="270" height="56" rx="6"/>
+<circle class="num" cx="79" cy="679" r="9.5"/>
+<text class="numt" x="79" y="683" text-anchor="middle">9</text>
+<text class="t" x="96" y="684">Report</text>
+<text class="f" x="318" y="683" text-anchor="end">report.md</text>
+<text class="s" x="96" y="703">five lines: is the Goal met</text>
+<path class="loop" d="M330,368 H352 V288 H338" marker-end="url(#ml)"/>
+<text class="lt" x="360" y="322">until zero open</text>
+<text class="lt" x="360" y="337">round 3: next tier up</text>
+<path class="loop" d="M60,528 H36 V288 H58" marker-end="url(#ml)"/>
+<text class="lt" x="27" y="408.0" text-anchor="middle" transform="rotate(-90 27 408.0)">Goal not met: another wave</text></g></svg>

@@ -21,6 +21,13 @@ Claude Code skills so Puffins come to your aid.
 
 ## Skills
 
+<p align="center">
+  <img src="docs/mig-flow.svg" alt="Steps of /puffin:mig" width="49%">
+  <img src="docs/tune-flow.svg" alt="Steps of /puffin:tune" width="49%">
+</p>
+
+`mig` on the left, `tune` on the right. Orange: you are asked. Stacked box: several agents in parallel. Teal: loop back, dashed to skip ahead. Top right of each step: the file or branch it writes.
+
 - `/puffin:mig [goal]`: Make It Great. Without a goal it uses the app as its users would and fixes what gets in their way. A team of agents (`puffins/agents/puffin-*.md`) takes a goal to a merged branch `mig/<slug>`. [mig skill](puffins/skills/mig/SKILL.md).
 - - Plan: the project manager asks you what only you can answer (often nothing), a scout maps the code, the manager plans, the proper expert (a specialist in the app's field) checks that the plan makes sense technically, and the lead developer rules on what is left and finishes the plan. It then just goes, stopping only for a choice that truly needs you.
 - - Build: junior (Sonnet), medior (Opus) and senior (Fable) developers build file-disjoint tasks in parallel worktrees. Nit reports every finding, unfiltered, and the same developer fixes them until none are open.
