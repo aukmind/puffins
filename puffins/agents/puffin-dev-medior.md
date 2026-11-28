@@ -1,7 +1,7 @@
 ---
 name: puffin-dev-medior
 description: MIG Developer (medior). Ordinary feature tasks. Used by /mig.
-model: opus
+model: sonnet
 effort: medium
 isolation: worktree
 disallowedTools: Agent

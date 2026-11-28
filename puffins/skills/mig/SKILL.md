@@ -66,10 +66,21 @@ write, stays in your context and is paid again on each later turn. Keep it small
 
 ## Size
 
-Say which you picked; smaller is better.
+Say which you picked; smaller is better. Agents cost far more tokens than one session, so
+default to Small or Medium and make Large the user's explicit ask.
 - **Small** (one task): steps 1, 4, 5 with one dev, then 8 and 9.
-- **Medium**: all steps; in 7 only the checks with something to check.
-- **Large**: everything.
+- **Medium**: all steps; in 7 only the checks with something to check. At most 10 tasks.
+- **Large**: everything. Needs the user's word; say what it will cost (agents, rounds).
+
+The plan merges tasks that touch the same files and drops findings that do not serve the
+Goal. More than 10 tasks: stop and ask the user whether to cut or to run Large.
+Keep `plan.md` short: each task has its own section a developer can read alone.
+
+## Budget
+
+After each wave, tell the user in one line: agents spawned so far, review rounds so far,
+tasks left. If the user is on a usage limit or the machine is unstable (reboots, other
+containers restarting), say so and pause before the next wave instead of starting it.
 
 ## Steps
 
@@ -93,9 +104,10 @@ Say which you picked; smaller is better.
    unread and untrimmed, to the same dev; same nit re-checks into `-r2.md`; repeat to
    zero `must` open. Only `must` findings hold a task; a `note` is answered once and
    closed. From round 2 the nit raises new findings only on what the fix changed.
-   Still open after round 3: next tier up takes the branch (senior → lead), and the
+   Two rounds are the norm: after round 2 the lead closes what is left at merge.
+   A task only goes to round 3 for a `must` a person would meet. Past that: the
    lead closes what is left at merge. A ruling that adds scope restarts the count
-   once. No task goes past six rounds: at six the lead takes it.
+   once. No task goes past four rounds: at four the lead takes it.
 6. **Merge.** Send the lead the clean branches. It merges into `mig/<slug>` and runs
    the full suite once. Never merge into the user's branches.
 7. **Prove**, in parallel on the merged branch, into `final/`: `simplifier`; `user`;
@@ -114,6 +126,7 @@ Say which you picked; smaller is better.
 
 - Repeat the project's hard rules (live data, running services, hardware) in the
   brief of any agent that could break them.
+- Each test file runs once per task and once at merge: a nit trusts the dev's result unless the code changed.
 - Tests: runners run them (see Who runs what): each task's tests, the lead's full suite once. Trust results files.
 - At most 20 agents in flight.
 - Nothing is deferred. Only a secret or hardware no agent has is a reason to stop.
