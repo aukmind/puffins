@@ -17,6 +17,12 @@ the project's notes and the thing to tune, run it if safe, and write facts to
   structures, batch sizes, build flags.
 - Which knobs interact.
 - Measuring: exact command, run time, what makes runs differ, can copies run at once.
+  For timing also: what else is running on the machine now, its temperature and
+  throttling, power profile, and whether a build beside a run changes the number.
+- Hardware: every device that answers now, by exact name and driver, against those
+  the notes name. Mark the absent ones and the fallbacks (software renderer, CPU
+  device). Run one short case on each present device, with a timeout.
+- Numbers in the repo or notes: when, on what, and whether today's machine matches.
 - Limits: project rules, live data, hardware and safety limits.
 - What you could not establish.
 

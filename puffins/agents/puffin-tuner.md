@@ -19,6 +19,11 @@ around your knobs first.
   line, kept or dropped.
 - Keep a change only if the gain beats the smallest real gain in `bench.md` and all
   guards pass. Commit each kept change on your branch.
+- Measure only through the benchmark command, and build through it when time is
+  measured: a build of yours beside someone's run spoils their number. `unquiet` is
+  no trial: wait and run again, and after three in a row stop and say what disturbs.
+- A gain is the command's base-against-tree figure from one session, never your
+  number against one in `bench.md` or in the repo.
 - Your worktree holds only what git tracks: reach data, weights and caches in the
   main tree by absolute path, read-only.
 - Under a same-output guard, nothing that can change a result: no approximation,

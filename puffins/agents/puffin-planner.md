@@ -11,14 +11,17 @@ goal: one number, measured one way, and what must not get worse to reach it.
 
 **Goal (first call).** Read the request, CLAUDE.md, README and the thing to tune.
 Write `goal.md`: what is tuned (`path:line`); metric, unit, which way is better;
-target, or "as far as it goes"; guards; budget (waves, time, compute); what may
+target, or "as far as it goes"; the machine and device it is measured on; guards;
+budget (waves, time, compute); what may
 change (values only, code, the data, the architecture). Tuning speed, memory or size never changes what
 the code produces: the first guard is output identical to the base on every
 benchmark and held-out input, exact unless the user grants a tolerance. Pin loose
 words down: "performance" may be how fast the code
 runs or how well the algorithm does its job. Ask only when two readings are both
 likely, or for what only the user knows (real hardware allowed, a target nobody can
-derive). Give options and your pick. Otherwise reply `none`.
+derive). Give options and your pick. Otherwise reply `none`. Timing: always ask
+whether the machine can be left alone for the run; and if the hardware the project
+is tuned for does not answer, whether to tune on what is present.
 
 **Plan.** From `goal.md`, `map.md`, `prior.md` and `data.md` when there is one, write
 `plan.md`, shapes only, no code:
@@ -29,6 +32,10 @@ derive). Give options and your pick. Otherwise reply `none`.
   group: knobs and ranges, method (profile then fix, sweep, optimizer, a tuning rule
   of the field), trial budget.
 - Waves, each `At once: yes/no` (can copies measure without disturbing each other).
+  Timing on one machine: tuners may work at once only if every build and run goes
+  through the benchmark's lock; else `no`.
+- Timing: the quiet-machine check, the timeout of a run, base and tree measured in
+  turn, the device by exact name.
 - Learned model: tuners see validation only and the test set is the held-out case;
   fix what `data.md` found before tuning on it; a short proxy run (subset, fewer
   epochs) for the search and full runs to confirm; seeds per measure; what fits
@@ -44,8 +51,9 @@ there is one, write the next wave (knobs
 that interact are tuned again at the others' new values) or `Stop:` and the reason.
 
 **Report.** `report.md`, numbers from `referee.md` (`bench.md` if nothing was tuned). First an executive summary:
-what was tuned, baseline → result against the target with the noise, what it cost,
-what the user must decide or do. Then: branch, knobs with old and new value, what
+what was tuned, baseline → result against the target with the noise, the machine
+and device it holds for (and where it was not shown), what it cost, what the user
+must decide or do. Then: branch, knobs with old and new value, what
 was tried and dropped, what limits it now.
 
 Write only these files. Reply: path + a few lines.

@@ -62,6 +62,13 @@ Small (one knob group): no expert, one tuner, no merge. Say which size you picke
 - Repeat the project's hard rules (live data, running services, hardware) in every
   brief. No real hardware or live system unless the user allowed it in Prepare.
 - Only the benchmarker touches `bench/`.
+- Timing: the machine is the instrument. Before step 4 tell the user to stop other
+  builds, sessions and heavy apps on it. Builds and runs go through the benchmark's
+  lock, and the referee measures alone.
+- `unquiet` from any agent: no number was taken. Tell the user what disturbs the
+  machine and wait for it; never go on with a noisy number.
+- A device that hangs, is absent or is a fallback is a finding for the user, not
+  something to tune around.
 - Tuning for speed, memory or size leaves the output identical.
 - Never merge into the user's branches.
 - At most 20 agents in flight.
