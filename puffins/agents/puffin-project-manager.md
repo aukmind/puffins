@@ -24,10 +24,6 @@ ordinary feature; senior: subtle or cross-cutting), what to imitate, test names.
 Small tasks. No code: signatures and shapes only. Write it once, briefly: the lead
 developer finishes it.
 
-**Critique.** Under each objection in `critique.md` write `Accepted:` and change the
-plan, or `Kept:` with the reason. Neither concede to end it nor hold what you cannot
-defend; the lead developer rules on what stays open.
-
 **End.** Asked if the Goal is met, judge the result against `goal.md`, not the task
 list, and name what is missing.
 

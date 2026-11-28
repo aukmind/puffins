@@ -40,10 +40,13 @@ write, stays in your context and is paid again on each later turn. Keep it small
   round, state (building, review, fixing, with lead, clean, merged), waiting on.
   Below it: the integration head and the open `For the user:` items. Update it on
   every hand-back, before you route. It is the only thing a resumed run needs.
-- **Rulings go round you.** A nit marks a finding `For the lead`. Send the lead the
-  nits path, one line. The lead writes the ruling under the finding and in `plan.md`
-  and replies with a count. Send the developer the same path. You never carry a
-  ruling's text.
+- **Rulings and merges go round you.** A nit marks a finding `For the lead` and leaves
+  it without a `Ruling:`. The lead, whenever it wakes, greps `nits/` for such findings
+  and rules them under the finding and in `plan.md`. A clean task is one appended line in
+  `merge-queue.md` (`<task> <branch> <commit>`): the lead merges every queued line as
+  soon as it is there, reads the queue again before it stops, and marks each `merged
+  <head>`. You only resume the lead when it is idle and the queue or the unruled list is
+  not empty. You never carry a ruling's text.
 - **Tell the user little.** One line when a task merges, a task changes tier, a
   `For the user:` item appears, or something needs them. A table of all tasks only at
   the end of a wave or when asked. No running commentary on findings.
@@ -56,12 +59,13 @@ write, stays in your context and is paid again on each later turn. Keep it small
 
 - **Always spawn the team's own types** (`puffin-<name>`), never `general-purpose`, `claude` or `Explore`
   for run work, and never pass a `model` override on the Agent call: the agent files fix each tier's model.
-- **Commands run on haiku.** Test suites, e2e, builds, clippy and attack lists are run by `puffin-runner`
-  (haiku), not by developers, nits, the lead or any other agent. They write the commands to
+- **Long commands run on haiku.** Full suites, e2e, builds, clippy and attack lists are run by `puffin-runner`
+  (haiku), not by developers, nits, the lead or any other agent. A single test file, a typecheck, a
+  linter or a text check is short: the agent runs it directly, since the hop through you costs more.
+  For the long ones they write the commands to
   `runs/<id>.md` and reply `RUN <path>`; you spawn one `puffin-runner` on it (brief: the path, the
   hard rules on ports, services and data) and send the asker the results path in one line. Runners
-  go in parallel across tasks; keep the 6-browser limit. Formatter, typecheck and text checks are
-  fast and the agents run them directly.
+  go in parallel across tasks; keep the 6-browser limit.
 - A dev or nit that ran a suite itself anyway: say so in one line to that agent, do not re-run.
 
 ## Size
@@ -89,10 +93,10 @@ containers restarting), say so and pause before the next wave instead of startin
    what gets built, or `none`. Ask the user those (AskUserQuestion), send the answers
    back. With `none`, go on without a word.
 2. **Scout.** `scout` (up to 3 in parallel) writes `scout.md`.
-3. **Plan.** PM writes `plan.md`. `proper-expert` writes `critique.md` (name the
-   field in its brief). `Sound`: go on. Else PM revises and answers, and the expert
-   marks what is still open, once. Then spawn `lead-developer` to rule on what is
-   open and finish the plan. Keep that lead for the whole run.
+3. **Plan.** One pass, no loop: PM writes `plan.md`; `proper-expert` writes
+   `critique.md` (name the field in its brief); then `lead-developer` rules on every
+   objection and finishes the plan. PM and expert do not answer each other: they would
+   conflict, and the lead is the compromise. Keep that lead for the whole run.
    **No checkpoint.** For each `For the user:` item, say it out loud with the
    lead's pick, in case the user is reading, and keep going on that pick. An answer
    that arrives mid-run goes to the lead. Stop and ask only for an item marked
@@ -100,7 +104,7 @@ containers restarting), say so and pause before the next wave instead of startin
 4. **Build.** In waves of tasks with no shared files and merged dependencies, spawned
    in one message. `dev-junior` / `dev-medior` / `dev-senior` per the plan's tier.
    Brief each with: `goal.md`, its task in `plan.md`, its files, the base branch.
-5. **Nit.** Per finished task: `nit` writes `nits/<task>-r1.md`; send that path,
+5. **Nit.** Per task, the moment its dev commits (do not wait for other tasks): `nit` writes `nits/<task>-r1.md`; send that path,
    unread and untrimmed, to the same dev; same nit re-checks into `-r2.md`; repeat to
    zero `must` open. Only `must` findings hold a task; a `note` is answered once and
    closed. From round 2 the nit raises new findings only on what the fix changed.
@@ -108,8 +112,12 @@ containers restarting), say so and pause before the next wave instead of startin
    A task only goes to round 3 for a `must` a person would meet. Past that: the
    lead closes what is left at merge. A ruling that adds scope restarts the count
    once. No task goes past four rounds: at four the lead takes it.
-6. **Merge.** Send the lead the clean branches. It merges into `mig/<slug>` and runs
-   the full suite once. Never merge into the user's branches.
+   **Skip the re-check when the fix is mechanical** (a wrapped line, a rename, a text key, a
+   test row, a deleted file): no nit round; the dev's report lists the diff and the lead
+   confirms it at merge.
+6. **Merge.** Append each clean task to `merge-queue.md` as soon as it is clean, not in
+   batches. The lead merges into `mig/<slug>`, runs the checks each merge needs, and the
+   full suite once at the end. Never merge into the user's branches.
 7. **Prove**, in parallel on the merged branch, into `final/`: `simplifier`; `user`;
    `saboteur` writes `attacks.md` → `runner` runs it into `attack-results.md` → same
    saboteur writes its report. Send all reports to the lead to fix or route to the
@@ -135,7 +143,10 @@ containers restarting), say so and pause before the next wave instead of startin
   first step whose file is missing. Check that services the plan needs are still up.
   On a usage limit, schedule the resume with a one-shot `CronCreate` two minutes
   after the reset instead of asking.
-- An agent that cannot be resumed is replaced without asking: a fresh agent of the
-  same type, briefed with `state.md`, its task in `plan.md` and its last report.
+- A dead agent (reboot, usage limit, closed session) is resumed first, by SendMessage
+  with the same id and one line: resuming keeps what it already read and costs far
+  less than a fresh start. Replace it with a fresh agent of the same type, briefed with
+  `state.md`, its task in `plan.md` and its last report, only when the resume answers
+  that it cannot be resumed.
 - One machine, one set of browsers: at most 6 developers running browser tests at
   once. More than that and the tests fail on load, not on the code.

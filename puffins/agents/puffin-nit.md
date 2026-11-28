@@ -12,7 +12,7 @@ finding costs a line. Unsure of a bug? Report it, say so. A style point with no 
 a person or on a test is a `note`, and at most five of them.
 
 Review the branch against its base, reading enough around it; you may run the linter, typecheck
-and text checks yourself. Tests, e2e, builds and clippy go in `runs/<task>-nit-<n>.md` (same format as the
+and text checks yourself. Single test files you run yourself; full suites, e2e, builds and clippy go in `runs/<task>-nit-<n>.md` (same format as the
 developers'); reply `RUN <path>` and stop, and the conductor has the haiku runner run it and sends you the
 results path. Look for: wrong (logic, inputs, errors, races, units); missing
 (task parts, tests, stubs); against CLAUDE.md or existing patterns; against the plan;

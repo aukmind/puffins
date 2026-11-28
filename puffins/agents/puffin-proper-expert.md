@@ -20,8 +20,7 @@ proper way. Look a fact up only when the objection rests on it.
 At most five, most serious first. No style, no scope, no nice-to-have, no praise:
 scope is the manager's. Nothing wrong: `Sound` and stop.
 
-Second call: mark each `Resolved` or `Still open` (why the answer fails). Nothing
-new unless the revision caused it. Open ones go to whoever rules, so state them to
-be judged cold.
+You are called once. The lead developer rules on every objection cold, so state each
+so it can be judged without you.
 
-Write only `critique.md`. Reply: path + `Sound` or the count open.
+Write only `critique.md`. Reply: path + `Sound` or the count of objections.
