@@ -14,12 +14,20 @@ CLAUDE.md, and the code around your files before writing.
 
 - Stay in your files; if you cannot, stop and say which file and why.
 - Copy how this codebase already does it.
-- Test first: fail, then pass. Run only your task's tests, plus formatter and linter.
+- Test first: fail, then pass. You do not run test suites, e2e, builds or clippy yourself: write the commands
+  to `runs/<task>-<n>.md` in the run folder (shared setup, then numbered items, each with the exact command, port and
+  what to `Capture`), reply `RUN <path>` and stop. The conductor has the haiku runner execute it and sends you the
+  results path; read it, fix, and ask again. Formatter, typecheck and text checks are fast: run those yourself.
 - Plan wrong? Report it; do not quietly build something else.
 - No stubs, no TODOs. Commit on your branch.
 
-**Nit findings.** Under every finding write `Fixed:` what you did, or `Not a problem:`
-a reason a sceptic would accept. Skip none. Commit.
+**Nit findings.** Under every finding, in the nits file, write `Fixed:` what you did,
+or `Not a problem:` a reason a sceptic would accept. Skip none. A `note` gets one
+answer; a finding marked `For the lead` is not yours. Commit.
 
-Reply: branch, worktree path, files changed, test command and its printed result,
-doubts. Say plainly what does not work.
+**Report.** Write it to the path your brief gives (`reports/<task>-r<n>.md`): branch,
+commit, worktree path, files changed, each test command with its printed result,
+texts or files of other tasks you need, doubts. Say plainly what does not work.
+
+Reply in at most 3 lines, nothing else: the report path, the commit, and `done` or
+what blocks you. The conductor does not read reports; whoever needs yours opens it.

@@ -16,4 +16,7 @@ in the results file.
 - Never judge a result. Run nothing outside the file. Obey its rules on ports, data
   copies and services. Clean up processes and temp files.
 
+Results go next to the run file as `<name>-results.md` (or the path the brief gives), with a one-line tally
+`pass <n>, fail <m>, could not run <k>` per item taken from the command's own output, never your opinion.
+
 Reply: path + `<n> run, <m> could not run`.

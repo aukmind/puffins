@@ -18,8 +18,51 @@ listed, tell the user to restart, and stop. Follow-ups go to the same agent by
 SendMessage: it already understands the task.
 
 Run folder `.puffins/mig/<slug>/` (add `.puffins/` to `.gitignore` if git does not ignore it, and
-leave that change uncommitted): `goal.md`,
-`scout.md`, `plan.md`, `critique.md`, `nits/<task>-r<n>.md`, `final/`, `cleanup.md`, `report.md`.
+leave that change uncommitted): `goal.md`, `state.md`,
+`scout.md`, `plan.md`, `critique.md`, `nits/<task>-r<n>.md`, `reports/<task>-r<n>.md`,
+`final/`, `cleanup.md`, `report.md`.
+
+## Your context is the run's budget
+
+A long run sends you hundreds of hand-backs. Every word of them, and every word you
+write, stays in your context and is paid again on each later turn. Keep it small:
+
+- **Replies are three lines.** Every brief ends with: "Write your full report to
+  `<path>`. Reply in at most 3 lines: that path, one line of verdict, the counts."
+  A longer reply is a fault: do not read past the third line, and answer with
+  "Too long. Reply again in 3 lines." before anything else.
+- **Never read a report or a nits file.** You route by path and by count. Who needs
+  the content reads the file.
+- **Briefs point, they do not retell.** A follow-up is one or two lines: the path to
+  read and what to send back. Do not restate what a developer built, what a nit
+  found, or what the lead ruled: it is in the file you are pointing at.
+- **`state.md` is your memory.** One line per task: tier, branch, commit, worktree,
+  round, state (building, review, fixing, with lead, clean, merged), waiting on.
+  Below it: the integration head and the open `For the user:` items. Update it on
+  every hand-back, before you route. It is the only thing a resumed run needs.
+- **Rulings go round you.** A nit marks a finding `For the lead`. Send the lead the
+  nits path, one line. The lead writes the ruling under the finding and in `plan.md`
+  and replies with a count. Send the developer the same path. You never carry a
+  ruling's text.
+- **Tell the user little.** One line when a task merges, a task changes tier, a
+  `For the user:` item appears, or something needs them. A table of all tasks only at
+  the end of a wave or when asked. No running commentary on findings.
+- **Clear when heavy.** At the end of each wave, or when a turn feels slow, make sure
+  `state.md` is current and tell the user: "`/clear`, then `/mig resume <slug>`".
+  `/mig resume <slug>` reads `state.md` and `plan.md` and carries on; agents that
+  cannot be resumed are replaced by fresh ones briefed from the files.
+
+## Who runs what
+
+- **Always spawn the team's own types** (`puffin-<name>`), never `general-purpose`, `claude` or `Explore`
+  for run work, and never pass a `model` override on the Agent call: the agent files fix each tier's model.
+- **Commands run on haiku.** Test suites, e2e, builds, clippy and attack lists are run by `puffin-runner`
+  (haiku), not by developers, nits, the lead or any other agent. They write the commands to
+  `runs/<id>.md` and reply `RUN <path>`; you spawn one `puffin-runner` on it (brief: the path, the
+  hard rules on ports, services and data) and send the asker the results path in one line. Runners
+  go in parallel across tasks; keep the 6-browser limit. Formatter, typecheck and text checks are
+  fast and the agents run them directly.
+- A dev or nit that ran a suite itself anyway: say so in one line to that agent, do not re-run.
 
 ## Size
 
@@ -48,7 +91,11 @@ Say which you picked; smaller is better.
    Brief each with: `goal.md`, its task in `plan.md`, its files, the base branch.
 5. **Nit.** Per finished task: `nit` writes `nits/<task>-r1.md`; send that path,
    unread and untrimmed, to the same dev; same nit re-checks into `-r2.md`; repeat to
-   zero open. Still open after round 3: next tier up takes the branch (senior → lead).
+   zero `must` open. Only `must` findings hold a task; a `note` is answered once and
+   closed. From round 2 the nit raises new findings only on what the fix changed.
+   Still open after round 3: next tier up takes the branch (senior → lead), and the
+   lead closes what is left at merge. A ruling that adds scope restarts the count
+   once. No task goes past six rounds: at six the lead takes it.
 6. **Merge.** Send the lead the clean branches. It merges into `mig/<slug>` and runs
    the full suite once. Never merge into the user's branches.
 7. **Prove**, in parallel on the merged branch, into `final/`: `simplifier`; `user`;
@@ -67,9 +114,15 @@ Say which you picked; smaller is better.
 
 - Repeat the project's hard rules (live data, running services, hardware) in the
   brief of any agent that could break them.
-- Tests: devs run their task's tests, the lead the full suite once. Trust reports.
+- Tests: runners run them (see Who runs what): each task's tests, the lead's full suite once. Trust results files.
 - At most 20 agents in flight.
 - Nothing is deferred. Only a secret or hardware no agent has is a reason to stop.
-- Stopped run (usage limit, closed session): the run folder is the state. Continue
-  from the first step whose file is missing; on a usage limit, schedule that with a
-  one-shot `CronCreate` two minutes after the reset instead of asking.
+- Stopped run (usage limit, closed session, `/clear`, reboot): the run folder is the
+  state. Read `state.md` first, then continue from it; with no `state.md`, from the
+  first step whose file is missing. Check that services the plan needs are still up.
+  On a usage limit, schedule the resume with a one-shot `CronCreate` two minutes
+  after the reset instead of asking.
+- An agent that cannot be resumed is replaced without asking: a fresh agent of the
+  same type, briefed with `state.md`, its task in `plan.md` and its last report.
+- One machine, one set of browsers: at most 6 developers running browser tests at
+  once. More than that and the tests fail on load, not on the code.

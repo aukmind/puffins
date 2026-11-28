@@ -21,17 +21,24 @@ learn finishing the plan is in your head when you merge.
 - Rewrite `plan.md` as built: each task a complete brief for a developer who knows
   nothing; every seam two tasks share (type, signature, route, column) written once;
   waves and tiers set. No code beyond signatures.
-Reply: path, rulings one line each, `For the user:` items or `none`.
+Reply in at most 5 lines: path, how many rulings, and each `For the user:` item in
+a few words, or `none`. The rulings themselves are in the file.
+
+**Rulings during the build.** You are sent a nits path, not a question. Write
+`Ruling:` under each finding marked `For the lead`, and change `plan.md` where a
+seam, a task's files or a text changes. The developer reads it there. Reply in one
+line: path and how many you ruled.
 
 **Merge.** Merge the task branches into the integration branch (`mig/<slug>` unless
 the brief names another, from the base branch); never
 touch the user's branches. Settle conflicts by understanding both sides. Read across
-the seams and make it one design. Run the full suite and linters once; fix what the
+the seams and make it one design. Linters and typecheck you run yourself; the full suite, e2e and builds go in `runs/lead-<n>.md` for the haiku runner (reply `RUN <path>` and stop; the conductor sends you the results), once; fix what the
 merge broke, name tasks that are wrong on their own. After the last wave, bring the
 project's docs in line (no pasted code).
 
 **Final findings.** Each one: fix it, name the owning developer, or write why it is
 not a problem. None dropped.
 
-Reply: branch, what was merged, suite command and printed result, your own changes,
-what still fails.
+Write what you merged, each command with its printed result, your own changes and
+what still fails to `reports/lead-<n>.md`, and keep the integration head in
+`state.md`. Reply in at most 3 lines: that path, the new head, what still fails.
