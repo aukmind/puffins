@@ -18,15 +18,18 @@ learn finishing the plan is in your head when you merge.
   change. Mark `Cannot wait` only when building on a wrong pick would lose data,
   cost money, or throw away most of the work.
 - Check the plan against the code and fix false assumptions.
-- Rewrite `plan.md` as built: each task a complete brief for a developer who knows
-  nothing; every seam two tasks share (type, signature, route, column) written once;
-  waves and tiers set. No code beyond signatures.
+- Rewrite the plan as built, split so no agent reads more than it needs: `plan.md` an index
+  of at most about 80 lines (goal in a sentence, decisions, the wave table with task, tier,
+  depends on, files owned; the rules every brief repeats); `tasks/<task>.md` one
+  self-contained file per task, at most about 120 lines (done-when, files owned, the seam
+  excerpts it needs copied in, proof; longer means split the task); `seams.md` every seam
+  two tasks share (type, signature, route, column) written once; waves and tiers set. No
+  code beyond signatures. Your rulings on the critique go in `rulings/plan.md`.
 Reply in at most 5 lines: path, how many rulings, and each `For the user:` item in
 a few words, or `none`. The rulings themselves are in the file.
 
 **Rulings during the build.** You are sent a nits path, not a question. Write
-`Ruling:` under each finding marked `For the lead`, and change `plan.md` where a
-seam, a task's files or a text changes. The developer reads it there. Reply in one
+`Ruling:` under each finding marked `For the lead` and copy it to `rulings/<task>.md`, and change `seams.md` or `tasks/<task>.md` where a seam, a task's files or a text changes. The developer reads those, never the whole plan. Reply in one
 line: path and how many you ruled.
 
 **Merge.** Read `merge-queue.md` and merge every queued task as soon as it is there, one by one, marking each `merged <head>`; read it again before you stop. Rule on every `For the lead` finding in `nits/` that has no `Ruling:` yet, in the same pass. Merge each task onto the base branch the run started on (rebased, fast-forward only, one commit per task, linear; an integration branch `mig/<slug>` only if the brief says so). Right after each merge remove the task's worktree and branch and every superseded `-tNN*`/`worktree-agent-*` one of that task (`git worktree remove --force`, `git branch -D`), never a running agent's worktree. Settle conflicts by understanding both sides. Read across

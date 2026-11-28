@@ -1,6 +1,6 @@
 ---
 name: mig
-argument-hint: "[goal]"
+argument-hint: "[goal] | --continue [slug]"
 description: Make It Great. Runs the MIG agent team on a goal, from plan to a merged, proven branch. Use on /mig or /puffin:mig, "make it great", or a request for the MIG team. Spends many agents; never start it unasked.
 ---
 
@@ -13,13 +13,23 @@ is for, find where it confuses, slows or fails them, and fix the problems that m
 most." Then step 2 also runs `user` on the current app, into `scout-user.md`, so the
 plan starts from what was seen, not guessed.
 
+**`/mig --continue [slug]`** resumes an unfinished run instead of starting one. With no
+slug, take the run folder under `.puffins/mig/` whose `state.md` changed last; with a
+slug, that one. If none has a `state.md` (or only `plan.md`), say so and stop. Otherwise
+read `state.md` first, then `plan.md` (the short index) and only the `tasks/` file of the task you route, check the services
+and disk the run needs (see Rules: stopped run), resume the agents `state.md` lists by
+SendMessage with their ids when it has them, replace only those that cannot be resumed,
+and continue from the first step not done. Say in one line which run you continued, its
+head and what is next. `--continue` takes no goal: any text after the slug is ignored.
+`/mig resume <slug>` is the same as `--continue <slug>`.
+
 Agent types are `puffin-<name>` (`puffin:puffin-<name>` from the plugin). If none are
 listed, tell the user to restart, and stop. Follow-ups go to the same agent by
 SendMessage: it already understands the task.
 
 Run folder `.puffins/mig/<slug>/` (add `.puffins/` to `.gitignore` if git does not ignore it, and
 leave that change uncommitted): `goal.md`, `state.md`,
-`scout.md`, `plan.md`, `critique.md`, `nits/<task>-r<n>.md`, `reports/<task>-r<n>.md`,
+`scout.md`, `plan.md` (an index), `tasks/<task>.md`, `seams.md`, `rulings/<task>.md`, `log.md`, `critique.md`, `nits/<task>-r<n>.md`, `reports/<task>-r<n>.md`,
 `final/`, `cleanup.md`, `report.md`.
 
 ## Your context is the run's budget
@@ -42,7 +52,7 @@ write, stays in your context and is paid again on each later turn. Keep it small
   every hand-back, before you route. It is the only thing a resumed run needs.
 - **Rulings and merges go round you.** A nit marks a finding `For the lead` and leaves
   it without a `Ruling:`. The lead, whenever it wakes, greps `nits/` for such findings
-  and rules them under the finding and in `plan.md`. A clean task is one appended line in
+  and rules them under the finding and in `rulings/<task>.md`. A clean task is one appended line in
   `merge-queue.md` (`<task> <branch> <commit>`): the lead merges every queued line as
   soon as it is there, reads the queue again before it stops, and marks each `merged
   <head>`. You only resume the lead when it is idle and the queue or the unruled list is
@@ -51,8 +61,8 @@ write, stays in your context and is paid again on each later turn. Keep it small
   `For the user:` item appears, or something needs them. A table of all tasks only at
   the end of a wave or when asked. No running commentary on findings.
 - **Clear when heavy.** At the end of each wave, or when a turn feels slow, make sure
-  `state.md` is current and tell the user: "`/clear`, then `/mig resume <slug>`".
-  `/mig resume <slug>` reads `state.md` and `plan.md` and carries on; agents that
+  `state.md` is current and tell the user: "`/clear`, then `/mig --continue`".
+  `/mig --continue` reads `state.md` and `plan.md` and carries on; agents that
   cannot be resumed are replaced by fresh ones briefed from the files.
 
 ## Who runs what
@@ -78,7 +88,18 @@ default to Small or Medium and make Large the user's explicit ask.
 
 The plan merges tasks that touch the same files and drops findings that do not serve the
 Goal. More than 10 tasks: stop and ask the user whether to cut or to run Large.
-Keep `plan.md` short: each task has its own section a developer can read alone.
+Keep the plan small to read: a full plan is read by every agent, and one run's 190 KB
+plan (about 47k tokens) cost far more than the work it described.
+- `plan.md` is an index of at most about 80 lines: goal in a sentence, decisions, the
+  wave table (task, tier, depends on, files owned, state) and the rules every brief repeats.
+- `tasks/<task>.md`: one self-contained file per task (done-when, files owned, the seam
+  excerpts it needs copied in, proof), at most about 120 lines; longer means split the task.
+- `seams.md`: shared types and routes, written once, one anchor each.
+- `rulings/<task>.md`: the lead's rulings for that task, linked from the top of its task file.
+- `state.md`: one line per task plus the head; compact it (rewrite, do not append) at the
+  end of every wave; narration goes to `log.md`, which nobody reads.
+- A brief names the one file to read (`tasks/<task>.md`, plus `rulings/<task>.md` on a fix
+  round). No agent reads `plan.md` or `state.md` in full except the conductor and the lead.
 
 ## Space: no piling branches or worktrees
 
@@ -123,7 +144,7 @@ containers restarting), say so and pause before the next wave instead of startin
    `Cannot wait`.
 4. **Build.** In waves of tasks with no shared files and merged dependencies, spawned
    in one message. `dev-junior` / `dev-medior` / `dev-senior` per the plan's tier.
-   Brief each with: `goal.md`, its task in `plan.md`, its files, the base branch.
+   Brief each with: `goal.md`, its `tasks/<task>.md`, its files, the base branch.
 5. **Nit.** Per task, the moment its dev commits (do not wait for other tasks): `nit` writes `nits/<task>-r1.md`; send that path,
    unread and untrimmed, to the same dev; same nit re-checks into `-r2.md`; repeat to
    zero `must` open. Only `must` findings hold a task; a `note` is answered once and
@@ -167,7 +188,7 @@ containers restarting), say so and pause before the next wave instead of startin
 - A dead agent (reboot, usage limit, closed session) is resumed first, by SendMessage
   with the same id and one line: resuming keeps what it already read and costs far
   less than a fresh start. Replace it with a fresh agent of the same type, briefed with
-  `state.md`, its task in `plan.md` and its last report, only when the resume answers
+  `state.md`, its `tasks/<task>.md` and its last report, only when the resume answers
   that it cannot be resumed.
 - One machine, one set of browsers: at most 6 developers running browser tests at
   once. More than that and the tests fail on load, not on the code.

@@ -16,7 +16,7 @@ for the user. Reply with questions only if the answer changes what gets built AN
 neither the repo nor a sensible default settles it; give options and your pick.
 Otherwise reply `none`. Most goals need none.
 
-**Plan.** From `goal.md` and `scout.md` write `plan.md`: Goal and how it is seen to
+**Plan.** From `goal.md` and `scout.md` write `plan.md` as a short index (at most about 80 lines, task bodies stay as a few lines each, the lead splits them into `tasks/`): Goal and how it is seen to
 be met; long-term view; not doing (with why); decisions (choice, alternative,
 reason); risks; tasks. Per task: name, done-when and its check, files owned (tasks
 that run together share none), depends on, tier (junior: pattern to copy; medior:
