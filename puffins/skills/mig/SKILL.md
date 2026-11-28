@@ -80,6 +80,26 @@ The plan merges tasks that touch the same files and drops findings that do not s
 Goal. More than 10 tasks: stop and ask the user whether to cut or to run Large.
 Keep `plan.md` short: each task has its own section a developer can read alone.
 
+## Space: no piling branches or worktrees
+
+Worktrees hold a checkout, `node_modules` and cloned build output: a run can fill the
+laptop (one run reached 47 GB, 15 worktrees, 28 branches).
+- **No integration branch.** Clean tasks merge straight onto the branch the run started
+  on (the base), rebased, fast-forward only, one commit per task, linear history.
+  Create `mig/<slug>` only if the user or the project forbids touching the base.
+- **A merge ends the task's life.** The lead removes the task's worktree and branch in
+  the same step as its merge (`git worktree remove --force`, `git branch -D`), and every
+  superseded branch and worktree of that task with it.
+- **One branch per task.** Developers amend their branch; fix rounds go to the same
+  agent by SendMessage, which keeps its worktree. A replacement agent never starts a
+  `-b`, `-c` branch: first have the dead agent's worktree removed (keep the branch), then
+  the replacement checks the branch out. Never leave a superseded branch behind.
+- **At most 6 task worktrees alive** (the same cap as browsers); waves are at most 6 tasks.
+- **Sweep after every wave:** `janitor` removes worktrees and branches of merged or dead
+  tasks and runs `du -sh` on the worktree folder; say the GB freed in the wave line.
+- **Disk gate:** pause before the next wave if `/home` has under 12 GB free or the worktree
+  folder is over 25 GB.
+
 ## Budget
 
 After each wave, tell the user in one line: agents spawned so far, review rounds so far,
@@ -116,14 +136,15 @@ containers restarting), say so and pause before the next wave instead of startin
    test row, a deleted file): no nit round; the dev's report lists the diff and the lead
    confirms it at merge.
 6. **Merge.** Append each clean task to `merge-queue.md` as soon as it is clean, not in
-   batches. The lead merges into `mig/<slug>`, runs the checks each merge needs, and the
-   full suite once at the end. Never merge into the user's branches.
+   batches. The lead merges onto the base branch (see Space), runs the checks each merge
+   needs, removes the task's branch and worktree, and runs the full suite once at the end.
+   Rebase onto the head first; never push unless the user asked.
 7. **Prove**, in parallel on the merged branch, into `final/`: `simplifier`; `user`;
    `saboteur` writes `attacks.md` → `runner` runs it into `attack-results.md` → same
    saboteur writes its report. Send all reports to the lead to fix or route to the
    owning dev; its changes pass nit once. Then PM writes in `report.md` whether the
    Goal is met. Not met means another wave, not a note.
-8. **Clean.** `janitor`, with the run folder, `mig/<slug>` and every branch and
+8. **Clean.** `janitor`, with the run folder and every branch and
    worktree the agents reported. Also when the run stops early.
 9. **Report.** First an executive summary, in `report.md` and said to the user: at
    most five lines for someone who saw none of the run (asked, true now, Goal met

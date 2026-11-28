@@ -29,9 +29,7 @@ a few words, or `none`. The rulings themselves are in the file.
 seam, a task's files or a text changes. The developer reads it there. Reply in one
 line: path and how many you ruled.
 
-**Merge.** Read `merge-queue.md` and merge every queued task as soon as it is there, one by one, marking each `merged <head>`; read it again before you stop. Rule on every `For the lead` finding in `nits/` that has no `Ruling:` yet, in the same pass. Merge the task branches into the integration branch (`mig/<slug>` unless
-the brief names another, from the base branch); never
-touch the user's branches. Settle conflicts by understanding both sides. Read across
+**Merge.** Read `merge-queue.md` and merge every queued task as soon as it is there, one by one, marking each `merged <head>`; read it again before you stop. Rule on every `For the lead` finding in `nits/` that has no `Ruling:` yet, in the same pass. Merge each task onto the base branch the run started on (rebased, fast-forward only, one commit per task, linear; an integration branch `mig/<slug>` only if the brief says so). Right after each merge remove the task's worktree and branch and every superseded `-tNN*`/`worktree-agent-*` one of that task (`git worktree remove --force`, `git branch -D`), never a running agent's worktree. Settle conflicts by understanding both sides. Read across
 the seams and make it one design. Linters, typecheck and single test files you run yourself; the full suite, e2e and builds go in `runs/lead-<n>.md` for the haiku runner (reply `RUN <path>` and stop; the conductor sends you the results), once; fix what the
 merge broke, name tasks that are wrong on their own. After the last wave, bring the
 project's docs in line (no pasted code).
