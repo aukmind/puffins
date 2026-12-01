@@ -29,7 +29,7 @@ SendMessage: it already understands the task.
 
 Run folder `.puffins/mig/<slug>/` (add `.puffins/` to `.gitignore` if git does not ignore it, and
 leave that change uncommitted): `goal.md`, `state.md`,
-`scout.md`, `plan.md` (an index), `tasks/<task>.md`, `seams.md`, `rulings/<task>.md`, `log.md`, `critique.md`, `nits/<task>-r<n>.md`, `reports/<task>-r<n>.md`,
+`scout.md`, `plan.md` (an index), `tasks/<task>.md`, `seams.md`, `rulings/<task>.md`, `lead.md`, `log.md`, `critique.md`, `nits/<task>-r<n>.md`, `reports/<task>-r<n>.md`,
 `final/`, `cleanup.md`, `report.md`.
 
 ## Your context is the run's budget
@@ -55,8 +55,7 @@ write, stays in your context and is paid again on each later turn. Keep it small
   and rules them under the finding and in `rulings/<task>.md`. A clean task is one appended line in
   `merge-queue.md` (`<task> <branch> <commit>`): the lead merges every queued line as
   soon as it is there, reads the queue again before it stops, and marks each `merged
-  <head>`. You only resume the lead when it is idle and the queue or the unruled list is
-  not empty. You never carry a ruling's text.
+  <head>`. You never carry a ruling's text.
 - **Tell the user little.** One line when a task merges, a task changes tier, a
   `For the user:` item appears, or something needs them. A table of all tasks only at
   the end of a wave or when asked. No running commentary on findings.
@@ -101,6 +100,28 @@ plan (about 47k tokens) cost far more than the work it described.
 - A brief names the one file to read (`tasks/<task>.md`, plus `rulings/<task>.md` on a fix
   round). No agent reads `plan.md` or `state.md` in full except the conductor and the lead.
 
+## The lead is a role, not one long-lived agent
+
+One lead agent for a whole run fills its context (one run's lead reached about 960k
+tokens and died of "prompt too long"). So:
+- **A fresh `lead-developer` per job**, never one resumed across jobs: the plan, each
+  merge batch (everything in `merge-queue.md` at that moment), a ruling pass, the final
+  checks. Never a fork of an earlier lead: a fork inherits its whole context, which is the
+  problem.
+- **The brief is small and the same shape each time:** the job, the paths to read
+  (`lead.md`, the queue lines, the nits files with unruled findings), the hard rules,
+  where to write the report. The lead reads no report and no nits file outside the job.
+- **`lead.md` in the run folder is the lead's standing memory**, at most about 60 lines:
+  how this project merges (base branch, checks, ports, cargo lock), the conventions it
+  ruled, and the open `For the user:` picks. The lead updates it at the end of a job; the
+  next lead starts from it. Rulings stay in `rulings/<task>.md`.
+- **A job ends the lead:** it writes its report, updates `lead.md`, and stops. Do not
+  message it again; spawn the next one. Resume a lead only to answer a question about its
+  last report, in one line.
+- **The lead builds small and stops early:** a lead that has used about 150 tool calls or
+  its own warning of a long context writes what is done, what is left and stops: the next
+  lead continues from the files.
+
 ## Space: no piling branches or worktrees
 
 Worktrees hold a checkout, `node_modules` and cloned build output: a run can fill the
@@ -137,7 +158,7 @@ containers restarting), say so and pause before the next wave instead of startin
 3. **Plan.** One pass, no loop: PM writes `plan.md`; `proper-expert` writes
    `critique.md` (name the field in its brief); then `lead-developer` rules on every
    objection and finishes the plan. PM and expert do not answer each other: they would
-   conflict, and the lead is the compromise. Keep that lead for the whole run.
+   conflict, and the lead is the compromise.
    **No checkpoint.** For each `For the user:` item, say it out loud with the
    lead's pick, in case the user is reading, and keep going on that pick. An answer
    that arrives mid-run goes to the lead. Stop and ask only for an item marked
@@ -185,7 +206,8 @@ containers restarting), say so and pause before the next wave instead of startin
   first step whose file is missing. Check that services the plan needs are still up.
   On a usage limit, schedule the resume with a one-shot `CronCreate` two minutes
   after the reset instead of asking.
-- A dead agent (reboot, usage limit, closed session) is resumed first, by SendMessage
+- A dead agent (reboot, usage limit, closed session) is resumed first, except a lead
+  (a resumed lead re-reads a huge context: spawn a fresh one on the same job), by SendMessage
   with the same id and one line: resuming keeps what it already read and costs far
   less than a fresh start. Replace it with a fresh agent of the same type, briefed with
   `state.md`, its `tasks/<task>.md` and its last report, only when the resume answers
